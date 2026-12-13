@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
 
@@ -179,7 +180,7 @@ h1{
     border-radius:4px;
 
 }
-    
+
 .clarify-button:hover{
 
     opacity:0.75;
@@ -189,6 +190,39 @@ h1{
 .clarify-button:focus-visible{
 
     outline:2px solid #7A5AA6;
+    outline-offset:4px;
+    border-radius:4px;
+
+}
+
+
+/* ---------- 已揭曉的調適力 ---------- */
+
+.adapt-button{
+
+    border:none;
+    background:none;
+
+    font:inherit;
+    font-weight:600;
+
+    color:#6F9B5A;
+
+    cursor:pointer;
+
+    padding:0;
+
+}
+
+.adapt-button:hover{
+
+    opacity:0.75;
+
+}
+
+.adapt-button:focus-visible{
+
+    outline:2px solid #6F9B5A;
     outline-offset:4px;
     border-radius:4px;
 
@@ -311,7 +345,7 @@ footer{
     font-weight:600;
 
 }
-    
+
 .footer-gardener {
 
     font-size:13px;
@@ -321,7 +355,6 @@ footer{
 
 }
 
-    
 .footer-links a{
 
     color:#5f4732;
@@ -368,7 +401,7 @@ h1{
     margin-bottom:36px;
 
 }
-    
+
 .fivepower-title{
 
     font-size:26px;
@@ -446,25 +479,33 @@ footer{
 它不是人格分類，<br>
 也不是僵化的標籤。
 </p>
-    
+
 <p>
 而是一組協助我們探索自己的工具。
 </p>
-    
+
 </div>
 
 <div class="power-names">
 
 <span class="guard-power">守門力</span>｜
 <span class="spontaneous-power">自發力</span>｜
-<span class="adapt-power">調適力</span>｜
+
+<button
+    class="adapt-button"
+    type="button"
+    onclick="openAdaptCard()"
+    aria-label="查看已揭曉的調適力物件卡"
+>調適力</button>｜
+
 <button
     class="care-button"
     type="button"
     onclick="openCareCard()"
     aria-label="查看已揭曉的照顧力物件卡"
 >照顧力</button>｜
-<button  
+
+<button
     class="clarify-button"
     type="button"
     onclick="openClarifyCard()"
@@ -474,7 +515,7 @@ footer{
 </div>
 
 </div>
-    
+
 </main>
 
 
@@ -493,7 +534,7 @@ rel="noopener noreferrer">森林旅記</a>
 <div class="footer-gardener">
 園丁｜一位心理師
 </div>
-    
+
 </footer>
 
 
@@ -526,6 +567,7 @@ rel="noopener noreferrer">森林旅記</a>
 
 </div>
 
+
 <!-- ---------- 照顧力物件卡 ---------- -->
 
 <div
@@ -554,6 +596,37 @@ rel="noopener noreferrer">森林旅記</a>
 </div>
 
 </div>
+
+
+<!-- ---------- 調適力物件卡 ---------- -->
+
+<div
+    id="adaptModal"
+    class="card-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="調適力物件卡"
+    onclick="closeAdaptCard(event)"
+>
+
+<div class="card-modal-content">
+
+<button
+    class="close-button"
+    type="button"
+    onclick="closeAdaptCard()"
+    aria-label="關閉"
+>×</button>
+
+<img
+    src="adapt-card.png"
+    alt="調適力物件卡"
+>
+
+</div>
+
+</div>
+
 
 <script>
 
@@ -589,6 +662,7 @@ function closeClarifyCard(event){
 
 }
 
+
 function openCareCard(){
 
     const modal = document.getElementById("careModal");
@@ -620,7 +694,41 @@ function closeCareCard(event){
     document.body.style.overflow = "";
 
 }
-    
+
+
+function openAdaptCard(){
+
+    const modal = document.getElementById("adaptModal");
+
+    modal.classList.add("show");
+
+    document.body.style.overflow = "hidden";
+
+}
+
+
+function closeAdaptCard(event){
+
+    const modal = document.getElementById("adaptModal");
+
+    /* 點擊牌卡本身時不要關閉 */
+
+    if(
+        event &&
+        event.target.closest(".card-modal-content")
+    ){
+
+        return;
+
+    }
+
+    modal.classList.remove("show");
+
+    document.body.style.overflow = "";
+
+}
+
+
 /* ---------- Esc 關閉 ---------- */
 
 document.addEventListener("keydown", function(event){
@@ -629,6 +737,8 @@ document.addEventListener("keydown", function(event){
 
         closeClarifyCard();
         closeCareCard();
+        closeAdaptCard();
+
     }
 
 });
